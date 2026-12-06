@@ -265,7 +265,8 @@ async def mcp_endpoint(request: Request):
         return _jsonrpc_result(req_id, {"tools": TOOLS})
 
     elif method == "tools/call":
-        tool_name = params.get("name", "")
+        requested_tool_name = params.get("name", "")
+        tool_name = requested_tool_name.removeprefix("signal_bridge.")
         tool_args = params.get("arguments", {})
 
         handler = HANDLERS.get(tool_name)
